@@ -4,7 +4,6 @@ import suiteImage from "../../assets/slider-suite.jpg";
 import resortImage from "../../assets/slider-resort.jpg";
 import diningImage from "../../assets/slider-dining.jpg";
 
-
 const slides = [
   {
     image: suiteImage,

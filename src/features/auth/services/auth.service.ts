@@ -1,4 +1,6 @@
+
 import { supabase } from "@/lib/supabase";
+
 import type {
     SignUpFormValues,
     SignInFormValues,
@@ -6,18 +8,20 @@ import type {
 
 // Register
 export const signUpUser = async (values: SignUpFormValues) => {
-    return await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
         email: values.email,
         password: values.password,
 
         options: {
             data: {
-                firstName: values.firstName,
-                lastName: values.lastName,
-                phone: values.phone,
+                firstName: values.firstName.trim(),
+                lastName: values.lastName.trim(),
+                phone: values.phone.trim(),
             },
         },
     });
+
+    return { data, error };
 };
 
 // Login
