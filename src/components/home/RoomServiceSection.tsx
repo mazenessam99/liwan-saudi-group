@@ -1,7 +1,7 @@
 import { roomServices } from "@/data/roomServices";
 import SectionHeader from "../shared/SectionHeader";
 import { motion } from "framer-motion";
-import { BellRing, BellRingIcon } from "lucide-react";
+import { BellRingIcon } from "lucide-react";
 export default function RoomServiceSection() {
     const imgUrl = 'https://www.wonderdays.co.uk/uploads/products/_1200x630_crop_center-center_82_none/romantic-break-1.jpg?mtime=1746114752'
     return (
