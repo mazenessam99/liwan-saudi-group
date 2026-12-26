@@ -6,6 +6,7 @@ import HotelsSection from "@/components/home/HotelsSection";
 import OffersSection from "@/components/home/OffersSection";
 import PartnersSection from "@/components/home/PartnersSection";
 import RestaurantSection from "@/components/home/RestaurantSection";
+import RoomServiceSection from "@/components/home/RoomServiceSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import WhyLiwanSection from "@/components/home/WhyLiwanSection";
 
@@ -20,6 +21,7 @@ export default function Home() {
             <TestimonialsSection/>
             <WhyLiwanSection/>
             <FAQSection/>
+            <RoomServiceSection/>
             <PartnersSection/>
             <CTASection/>
         </main>
