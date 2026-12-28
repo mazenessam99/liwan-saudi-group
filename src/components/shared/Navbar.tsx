@@ -7,8 +7,11 @@ import { navLinks } from "@/data/links";
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [openMenu, setOpenMenu] = useState(false);
+    const closeMenu = () => setOpenMenu(false);
+
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
+        onScroll();
         window.addEventListener("scroll", onScroll);
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
@@ -24,7 +27,7 @@ export default function Navbar() {
                 }
             `}
         >
-            <div className="container mx-auto px-4 lg:px-8">
+            <div className="container mx-auto px-4 xl:px-8">
                 <div className="
                     flex items-center justify-between 
                     h-16 lg:h-20
@@ -33,6 +36,7 @@ export default function Navbar() {
                     <Link
                         className="flex items-center gap-3"
                         to="/"
+                        onClick={closeMenu}
                     >
                         <div
                             className="
@@ -48,14 +52,14 @@ export default function Navbar() {
                             <div className="font-bold text-lg leading-tight">
                                 ليوان
                             </div>
-                            <div className="text-[10px] text-muted-foreground">
+                            <div className="text-[9px] text-muted-foreground ">
                                 مجموعة ليوان السعودية
                             </div>
                         </div>
                     </Link>
                     {/* Desktop Menu */}
                     <nav className="
-                    hidden lg:flex items-center gap-1
+                    hidden lg:flex items-center gap-0 xl:gap-1
                     ">
                         {
                             navLinks.map((link) => (
@@ -65,7 +69,7 @@ export default function Navbar() {
                                     end={link.to === "/"}
                                     className={({ isActive }) =>
                                         `
-                                px-3 py-2 rounded-md text-sm 
+                                px-1.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-sm whitespace-nowrap
                                 font-medium transition-colors
                                 ${isActive
                                             ? "text-gold"
@@ -82,6 +86,7 @@ export default function Navbar() {
                     {/* Actions */}
                     <div className="flex items-center gap-1">
                         <button
+                            type="button"
                             aria-label="تغيير اللغة"
                             className="
                         hidden sm:flex items-center gap-1 
@@ -96,6 +101,7 @@ export default function Navbar() {
                         <Link
                             aria-label="المفضلة"
                             to="/favorites"
+                            onClick={closeMenu}
                             className="
                         relative p-2 rounded-md 
                         hover:bg-muted
@@ -116,6 +122,7 @@ export default function Navbar() {
                         </Link>
                         <Link
                             to="/login"
+                            onClick={closeMenu}
                             className="
                         hidden sm:inline-flex 
                         gradient-gold 
@@ -150,7 +157,6 @@ export default function Navbar() {
                 {/* Mobile Menu */}
                 {
                     openMenu && (
-
                         <div
                             className="
                         lg:hidden mt-3 
@@ -161,14 +167,14 @@ export default function Navbar() {
                         shadow-lg
                         "
                         >
-
                             <nav className="flex flex-col gap-2">
                                 {
                                     navLinks.map((link) => (
                                         <NavLink
                                             key={link.to}
                                             to={link.to}
-                                            onClick={() => setOpenMenu(false)}
+                                            end={link.to === "/"}
+                                            onClick={closeMenu}
                                             className={({ isActive }) =>
                                                 `
                                         px-3 py-2 rounded-md
@@ -180,15 +186,14 @@ export default function Navbar() {
                                             }
                                         >
                                             {link.label}
-
                                         </NavLink>
                                     ))
                                 }
                                 <Link
                                     to="/login"
-                                    onClick={() => setOpenMenu(false)}
+                                    onClick={closeMenu}
                                     className="
-                                flex items-center justify-center gap-2
+                                flex sm:hidden items-center justify-center gap-2
                                 gradient-gold
                                 text-charcoal
                                 rounded-md
@@ -205,5 +210,5 @@ export default function Navbar() {
                 }
             </div>
         </header>
-    )
+    );
 }
