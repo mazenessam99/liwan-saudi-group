@@ -10,6 +10,7 @@ import PropertyAmenities from "@/components/property-details/PropertyAmenities";
 import PropertyServices from "@/components/property-details/PropertyServices";
 import PropertyRooms from "@/components/property-details/PropertyRooms";
 import PropertyBooking from "@/components/property-details/PropertyBooking";
+import PropertyGallery from "@/components/property-details/PropertyGallery";
 
 export default function PropertyDetails() {
     const { id } = useParams()
@@ -39,6 +40,7 @@ export default function PropertyDetails() {
 
     return (
         <main className="container mx-auto px-4 lg:px-8 mt-6">
+            <PropertyGallery hotel={hotel}/>
             <PropertyQuickFacts hotel={hotel} />
             <PropertyOverview hotel={hotel}/>
             <PropertyServices hotel={hotel}/>
