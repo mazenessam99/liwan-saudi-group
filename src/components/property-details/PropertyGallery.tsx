@@ -20,7 +20,7 @@ export default function PropertyGallery({ hotel }: PropertyProps) {
                                     <span key={i} className="bg-gold px-2 py-1 text-[10px] text-charcoal font-bold rounded-full">{tag}</span>
                                 ))}
                             </div>
-                            <h1 className="text-2xl md:text-4xl font-bold mb-3 md:mb-5 drop-shadow-lg">{hotel.name}</h1>
+                            <h1 className="text-white text-2xl md:text-4xl font-bold mb-3 md:mb-5 drop-shadow-lg">{hotel.name}</h1>
                             <div className="flex items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/90 flex-wrap">
                                 <span className="flex items-center gap-1.5 min-w-0">
                                     <MapPin className="w-4 h-4 text-gold" />
@@ -45,7 +45,7 @@ export default function PropertyGallery({ hotel }: PropertyProps) {
                     <div className="grid grid-cols-2 gap-2">
                         {hotel.gallery.slice(0, 4).map((g, i) => (
                             <button className="rounded-2xl overflow-hidden cursor-pointer" onClick={() => setActiveImg(i)}>
-                                <img src={g} alt={hotel.name} className={`w-full h-full object-cover transition-opacity ${i === activeImg ? "opacity-100" : "opacity-60 hover:opacity-100"}`} />
+                                <img src={g} alt={hotel.name} className={`w-full h-full object-cover transition-opacity ${i === activeImg ? "opacity-100" : "opacity-80 hover:opacity-100"}`} />
                             </button>
                         ))}
                     </div>
